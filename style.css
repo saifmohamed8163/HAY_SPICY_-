@@ -1,0 +1,328 @@
+/* ===== إعدادات عامة ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 16px;
+    background: #0a0a0a;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ===== قماش النجوم ===== */
+#stars-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ===== البطاقة ===== */
+.card {
+    background-color: rgba(13, 13, 13, 0.88);
+    backdrop-filter: blur(8px);
+    max-width: 400px;
+    width: 100%;
+    border-radius: 20px;
+    padding: 32px 20px 24px;
+    text-align: center;
+    border: 1px solid rgba(212, 175, 55, 0.12);
+    box-shadow: 0 0 60px rgba(212, 175, 55, 0.03);
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== التاج ===== */
+.crown-icon {
+    font-size: 32px;
+    color: #d4af37;
+    margin-bottom: 4px;
+    display: block;
+}
+
+/* ===== الاسم ===== */
+.logo {
+    font-size: 34px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 1px;
+    font-family: 'Times New Roman', serif;
+}
+
+.logo .hay {
+    color: #ffffff;
+    font-style: italic;
+    font-weight: 700;
+    animation: glowPulse 2.5s ease-in-out infinite;
+}
+
+.logo .spicy {
+    color: #d4af37;
+    font-style: italic;
+    font-weight: 700;
+    animation: glowPulseGold 2.5s ease-in-out infinite;
+}
+
+.logo .dot {
+    color: #d4af37;
+    margin: 0 4px;
+    animation: glowPulseGold 2.5s ease-in-out infinite;
+}
+
+/* ===== حركة النور ===== */
+@keyframes glowPulse {
+    0% { text-shadow: 0 0 10px rgba(255,255,255,0.1); }
+    50% { text-shadow: 0 0 30px rgba(255,255,255,0.8), 0 0 60px rgba(255,255,255,0.4); }
+    100% { text-shadow: 0 0 10px rgba(255,255,255,0.1); }
+}
+
+@keyframes glowPulseGold {
+    0% { text-shadow: 0 0 10px rgba(212,175,55,0.1); }
+    50% { text-shadow: 0 0 30px rgba(212,175,55,0.9), 0 0 60px rgba(212,175,55,0.5), 0 0 90px rgba(212,175,55,0.2); }
+    100% { text-shadow: 0 0 10px rgba(212,175,55,0.1); }
+}
+
+/* ===== النص اللي تحت الاسم ===== */
+.sub-headline {
+    color: #aaaaaa;
+    font-size: 13px;
+    font-weight: 300;
+    margin-top: 6px;
+}
+
+.sub-headline i {
+    color: #d4af37;
+    margin: 0 3px;
+}
+
+/* ===== الخط الفاصل ===== */
+.divider-line {
+    width: 50px;
+    height: 2px;
+    background: #d4af37;
+    margin: 14px auto 18px;
+    border-radius: 4px;
+    opacity: 0.6;
+}
+
+/* ===== النص العربي ===== */
+.arabic-text {
+    color: #e0e0e0;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 2;
+    font-family: 'Times New Roman', 'Traditional Arabic', serif;
+    margin-bottom: 4px;
+}
+
+.arabic-text .gold {
+    color: #d4af37;
+    font-weight: 600;
+}
+
+/* ===== أيقونات السوشيال ميديا ===== */
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin: 14px 0 22px;
+}
+
+.social-icons a {
+    color: #aaaaaa;
+    font-size: 28px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-icons a:hover {
+    transform: scale(1.2);
+}
+
+.social-icons .discord:hover { color: #5865f2; }
+.social-icons .whatsapp:hover { color: #25d366; }
+.social-icons .kick:hover { color: #53fc18; }
+
+/* ===== الأزرار ===== */
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background-color: rgba(22, 22, 22, 0.9);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 15px 18px;
+    margin: 10px 0;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 500;
+    border: 1px solid #262626;
+    transition: all 0.25s ease;
+    width: 100%;
+}
+
+.btn i {
+    font-size: 20px;
+    width: 26px;
+    text-align: center;
+    color: #d4af37;
+}
+
+.btn:hover {
+    background-color: #222;
+    border-color: #d4af37;
+    transform: scale(1.01);
+}
+
+.btn-donation i { color: #ff6b6b; }
+.btn-donation:hover { border-color: #ff6b6b; }
+
+.btn-discord i { color: #5865f2; }
+.btn-discord:hover { border-color: #5865f2; }
+
+.btn-whatsapp i { color: #25d366; }
+.btn-whatsapp:hover { border-color: #25d366; }
+
+.btn-kick i { color: #53fc18; }
+.btn-kick:hover { border-color: #53fc18; }
+
+/* ===== التاغات ===== */
+.tags-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin: 16px 0 10px;
+}
+
+.tags-row span {
+    color: #d4af37;
+    font-size: 12px;
+    font-style: italic;
+    font-weight: 600;
+    background: #141414;
+    padding: 4px 16px;
+    border-radius: 30px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    animation: glowPulseGold 2.5s ease-in-out infinite;
+    transition: all 0.3s ease;
+}
+
+.tags-row span i {
+    color: #d4af37;
+    margin-right: 5px;
+    font-size: 11px;
+}
+
+.tags-row span:hover {
+    transform: scale(1.05);
+    border-color: #d4af37;
+}
+
+/* ===== الفوتر ===== */
+.footer-brand {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #181818;
+}
+
+.footer-brand .brand-name {
+    color: #d4af37;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 1px;
+    font-family: 'Times New Roman', serif;
+}
+
+.footer-brand .brand-name .hay-footer {
+    color: #ffffff;
+    font-style: italic;
+    font-weight: 700;
+}
+
+.footer-brand .brand-name .spicy-footer {
+    color: #d4af37;
+    font-style: italic;
+    font-weight: 700;
+}
+
+.footer-brand .brand-name .dot-footer {
+    color: #d4af37;
+    margin: 0 4px;
+}
+
+.footer-brand .brand-name i {
+    margin: 0 6px;
+    color: #d4af37;
+}
+
+.footer-link {
+    color: #777;
+    font-size: 13px;
+    font-weight: 300;
+    margin-top: 6px;
+    display: block;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-link:hover {
+    color: #d4af37;
+}
+
+.footer-link i {
+    margin-right: 5px;
+}
+
+.footer-link .join-name {
+    color: #777;
+    font-size: 13px;
+    font-weight: 300;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.footer-link .join-name .hay-join,
+.footer-link .join-name .spicy-join,
+.footer-link .join-name .dot-join {
+    color: #777;
+    font-size: 13px;
+    font-weight: 300;
+    font-style: normal;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.footer-link .join-name .hay-join { color: #777; }
+.footer-link .join-name .spicy-join { color: #777; }
+.footer-link .join-name .dot-join {
+    color: #777;
+    margin: 0 4px;
+}
+
+.footer-links {
+    color: #444;
+    font-size: 10px;
+    margin-top: 14px;
+    line-height: 1.8;
+}
+
+.footer-links a {
+    color: #555;
+    text-decoration: none;
+    margin: 0 4px;
+}
+
+.footer-links a:hover {
+    color: #d4af37;
+}
